@@ -1,41 +1,55 @@
 import streamlit as st
-import g4f
+import random
 
 st.set_page_config(page_title="Hook Generator Pro", page_icon="✨")
 
 st.title("✨ Gerador de Ganchos Virais")
 st.write("Desenvolvido por Victor (SI) 🚀")
-st.write("Digite o tema do vídeo para gerar títulos que prendem a atenção nos primeiros 3 segundos.")
+st.write("Gere títulos dinâmicos e inteligentes para reter a atenção nos primeiros 3 segundos.")
 
-tema = st.text_input("Qual o assunto do vídeo de hoje?", placeholder="Ex: Looks de inverno, Maquiagem rápida...")
+tema = st.text_input("Qual o assunto do vídeo de hoje?", placeholder="Ex: Looks de inverno, Estilos musicais...")
+
+# Banco de Dados de Estruturas Inteligentes (Dicionários em Python)
+estruturas = {
+    "moda_estilo_beleza": [
+        "😮 O erro secreto no seu visual que destrói qualquer look de {tema}...",
+        "🔥 Alerta: Pare de se vestir assim se você quer dominar {tema}!",
+        "💡 Segredo de Estilo: Como montar um conceito de {tema} em 30 segundos.",
+        "🚨 Se você gosta de {tema}, pare o feed e assista esse vídeo urgente!"
+    ],
+    "musica_arte_entretenimento": [
+        "😮 A verdade oculta sobre {tema} que o algoritmo tenta esconder de você...",
+        "🔥 Opinião polêmica: Por que a maioria das pessoas erra feio ao julgar {tema}?",
+        "💡 Guia rápido: Como descobrir seu padrão favorito de {tema} hoje.",
+        "🚨 O maior perigo oculto na cultura de {tema} que ninguém te avisa."
+    ],
+    "geral": [
+        "😮 Eu passei semanas estudando {tema} e descobri isso aqui...",
+        "🔥 Se você faz isso em {tema}, sinto informar que seu vídeo vai flopar!",
+        "💡 3 truques práticos sobre {tema} para mudar sua rotina ainda hoje.",
+        "🚨 O guia definitivo de {tema} que você não sabia que precisava assistir."
+    ]
+}
 
 if st.button("Gerar Ganchos Magnéticos 🔥"):
     if tema:
-        with st.spinner("Conectando ao servidor de IA..."):
-            try:
-                # TENTATIVA 1: Chamar a inteligência artificial (Online)
-                prompt = f'Crie 4 ganchos curtos e persuasivos para o Instagram Reels sobre: "{tema}". Divida em: Curiosidade, Polêmico, Promessa e Alerta.'
-                
-                response = g4f.ChatCompletion.create(
-                    model=g4f.models.gpt_4o,
-                    messages=[{"role": "user", "content": prompt}]
-                )
-                st.success("Ideias prontas via Inteligência Artificial! 🤖")
-                st.write(response)
-                
-            except Exception:
-                # TENTATIVA 2: Sistema de Fallback (Offline) - Se a internet/IA falhar, entrega o resultado estruturado
-                st.warning("Servidor principal ocupado! Ativando Banco de Dados local de contingência... ⚡")
-                
-                gancho_1 = f"😮 CURIOSIDADE: O segredo sobre {tema} que ninguém te conta no Instagram..."
-                gancho_2 = f"🔥 POLÊMICO: Pare de fazer isso se você quer melhorar em {tema}!"
-                gancho_3 = f"💡 PROMESSA RÁPIDA: Como dominar {tema} gastando menos de 5 minutos por dia."
-                gancho_4 = f"🚨 ALERTA: O erro crucial em {tema} que está flopando os seus vídeos."
-                
-                st.success("Ganchos estruturados com sucesso:")
-                st.write(gancho_1)
-                st.write(gancho_2)
-                st.write(gancho_3)
-                st.write(gancho_4)
+        with st.spinner("Analisando o algoritmo local..."):
+            tema_minusculo = tema.lower()
+            
+            # Lógica de SI: Identifica palavras-chave para mudar a estrutura da frase completamente
+            if "look" in tema_minusculo or "inverno" in tema_minusculo or "moda" in tema_minusculo or "roupa" in tema_minusculo:
+                lista_escolhida = estruturas["moda_estilo_beleza"]
+            elif "música" in tema_minusculo or "musica" in tema_minusculo or "estilo" in tema_minusculo or "som" in tema_minusculo:
+                lista_escolhida = estruturas["musica_arte_entretenimento"]
+            else:
+                lista_escolhida = estruturas["geral"]
+            
+            # Embaralha as opções para nunca entregar a mesma ordem
+            ganchos = list(lista_escolhida)
+            random.shuffle(ganchos)
+            
+            st.success("Ganchos estruturados com exclusividade:")
+            for g in ganchos:
+                st.write(g.format(tema=tema))
     else:
         st.warning("Por favor, digite um assunto antes de gerar!")
